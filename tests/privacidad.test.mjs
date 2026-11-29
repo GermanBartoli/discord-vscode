@@ -45,7 +45,8 @@ test('descarta envíos pendientes al excluir una carpeta o cambiar los patrones'
 		eventos[nombre] = fn;
 		return { dispose() {} };
 	};
-	const config = { enabled: true, workspaceExcludePatterns: ['privado'] };
+	const personales = [];
+	const config = { enabled: true, workspaceExcludePatterns: ['privado'], inspect: () => ({ globalValue: personales }) };
 	const espacio = {
 		workspaceFolders: [{ uri: { fsPath: '/publico' } }],
 		onDidChangeWorkspaceFolders: escuchar('carpetas'),
@@ -64,6 +65,7 @@ test('descarta envíos pendientes al excluir una carpeta o cambiar los patrones'
 		on(nombre, fn) {
 			eventos[nombre] = fn;
 		}
+		destroy() {}
 		login() {
 			eventos.ready();
 		}
@@ -74,7 +76,7 @@ test('descarta envíos pendientes al excluir una carpeta o cambiar los patrones'
 			workspace: espacio,
 			StatusBarAlignment: { Left: 0 },
 			window: {
-				createStatusBarItem: () => ({ show() {} }),
+				createStatusBarItem: () => ({ show() {}, hide() {} }),
 				onDidChangeActiveTextEditor: escuchar('editor'),
 				onDidChangeWindowState: escuchar('ventana'),
 			},
@@ -97,11 +99,26 @@ test('descarta envíos pendientes al excluir una carpeta o cambiar los patrones'
 	assert.equal(retirados, 1);
 	assert.equal(publicados.length, 0);
 	config.workspaceExcludePatterns = [];
-	const actualizar = eventos.configuracion({ affectsConfiguration: () => true });
+	const actualizar = eventos.configuracion({
+		affectsConfiguration: (clave) => clave === 'discord.workspaceExcludePatterns',
+	});
 	pendientes.shift()({ details: 'visible' });
 	await actualizar;
 	assert.equal(publicados.length, 1);
 	config.workspaceExcludePatterns = ['privado'];
-	await eventos.configuracion({ affectsConfiguration: () => true });
+	await eventos.configuracion({ affectsConfiguration: (clave) => clave === 'discord.workspaceExcludePatterns' });
 	assert.equal(retirados, 2);
+	config.workspaceExcludePatterns = [];
+	personales.push('privado');
+	await eventos.configuracion({ affectsConfiguration: (clave) => clave === 'discord.workspaceExcludePatterns' });
+	assert.equal(retirados, 3);
+	personales.pop();
+	const enCurso = eventos.editor();
+	config.enabled = false;
+	await eventos.configuracion({ affectsConfiguration: (clave) => clave === 'discord.enabled' });
+	pendientes.shift()({ details: 'privado' });
+	await enCurso;
+	await eventos.editor();
+	assert.equal(publicados.length, 1);
+	assert.equal(pendientes.length, 0);
 });

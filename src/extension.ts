@@ -11,7 +11,7 @@ import { getConfig, getGit } from './util';
 const statusBarIcon: StatusBarItem = window.createStatusBarItem(StatusBarAlignment.Left);
 statusBarIcon.text = '$(pulse) Connecting to Discord...';
 
-let rpc = new Client({ transport: { type: 'ipc' }, clientId: CLIENT_ID });
+let rpc: Client | undefined;
 const config = getConfig();
 
 let state = {};
@@ -25,34 +25,40 @@ export function cleanUp() {
 
 let generacion = 0;
 function excluido() {
+	const ajustes = getConfig().inspect<string[]>(CONFIG_KEYS.WorkspaceExcludePatterns);
+	const personales = ajustes?.globalValue ?? [];
+	const efectivos = getConfig()[CONFIG_KEYS.WorkspaceExcludePatterns];
 	return espacioExcluido(
-		getConfig()[CONFIG_KEYS.WorkspaceExcludePatterns],
+		[...personales, ...efectivos],
 		workspace.workspaceFolders?.map((carpeta) => carpeta.uri.fsPath) ?? [],
 	);
 }
 
 async function sendActivity() {
 	const turno = ++generacion;
-	const usuario = rpc.user;
+	const usuario = rpc?.user;
 	if (!usuario) return;
-	if (excluido()) {
+	if (!getConfig()[CONFIG_KEYS.Enabled] || excluido()) {
 		state = {};
 		await usuario.clearActivity();
 		return;
 	}
 
 	const siguiente = await activity(state);
-	if (turno !== generacion || usuario !== rpc.user || excluido()) return;
+	if (turno !== generacion || usuario !== rpc?.user || !getConfig()[CONFIG_KEYS.Enabled] || excluido()) return;
 	// eslint-disable-next-line require-atomic-updates
 	state = siguiente;
 	await usuario.setActivity(state);
 }
 
 async function login() {
+	if (rpc || !getConfig()[CONFIG_KEYS.Enabled] || excluido()) return;
 	log(LogLevel.Info, 'Creating discord-rpc client');
-	rpc = new Client({ transport: { type: 'ipc' }, clientId: CLIENT_ID });
+	const cliente = new Client({ transport: { type: 'ipc' }, clientId: CLIENT_ID });
 
-	rpc.on('ready', () => {
+	rpc = cliente;
+	cliente.on('ready', () => {
+		if (rpc !== cliente || !getConfig()[CONFIG_KEYS.Enabled]) return;
 		log(LogLevel.Info, 'Successfully connected to Discord');
 		cleanUp();
 
@@ -68,19 +74,23 @@ async function login() {
 		listeners.push(onChangeActiveTextEditor, onChangeTextDocument, onStartDebugSession, onTerminateDebugSession);
 	});
 
-	rpc.on('disconnected', () => {
+	cliente.on('disconnected', () => {
+		if (rpc !== cliente) return;
+		rpc = undefined;
 		cleanUp();
-		void rpc.destroy();
+		void cliente.destroy();
 		statusBarIcon.text = '$(pulse) Reconnect to Discord';
 		statusBarIcon.command = 'discord.reconnect';
 	});
 
 	try {
-		await rpc.login();
+		await cliente.login();
 	} catch (error) {
+		if (rpc !== cliente) return;
+		rpc = undefined;
 		log(LogLevel.Error, `Encountered following error while trying to login:\n${error as string}`);
 		cleanUp();
-		void rpc.destroy();
+		void cliente.destroy();
 		if (!config[CONFIG_KEYS.SuppressNotifications]) {
 			// @ts-expect-error: error is not typed
 			if (error?.message?.includes('ENOENT')) void window.showErrorMessage('No Discord client detected');
@@ -109,6 +119,10 @@ export async function activate(context: ExtensionContext) {
 	context.subscriptions.push(
 		workspace.onDidChangeWorkspaceFolders(actualizarPrivacidad),
 		workspace.onDidChangeConfiguration(async (evento) => {
+			if (evento.affectsConfiguration('discord.enabled')) {
+				if (getConfig()[CONFIG_KEYS.Enabled]) await enable(false);
+				else await disable(false);
+			}
 			if (evento.affectsConfiguration('discord.workspaceExcludePatterns')) await actualizarPrivacidad();
 		}),
 	);
@@ -121,6 +135,11 @@ export async function activate(context: ExtensionContext) {
 			} catch {}
 		}
 
+		if (rpc || !getConfig()[CONFIG_KEYS.Enabled]) return;
+		if (excluido()) {
+			inicioPendiente = true;
+			return;
+		}
 		log(LogLevel.Info, 'Enable: Cleaning up old listeners');
 		cleanUp();
 		statusBarIcon.text = '$(pulse) Connecting to Discord...';
@@ -140,13 +159,14 @@ export async function activate(context: ExtensionContext) {
 
 		log(LogLevel.Info, 'Disable: Cleaning up old listeners');
 		cleanUp();
-		void rpc?.destroy();
+		const cliente = rpc;
+		rpc = undefined;
+		void cliente?.destroy();
 		log(LogLevel.Info, 'Disable: Destroyed the rpc instance');
 		statusBarIcon.hide();
 	};
 
 	const enabler = commands.registerCommand('discord.enable', async () => {
-		await disable();
 		await enable();
 		await window.showInformationMessage('Enabled Discord Presence for this workspace');
 	});
@@ -188,7 +208,7 @@ export async function activate(context: ExtensionContext) {
 				// eslint-disable-next-line no-restricted-globals
 				idle = setTimeout(async () => {
 					state = {};
-					await rpc.user?.clearActivity();
+					await rpc?.user?.clearActivity();
 				}, config[CONFIG_KEYS.IdleTimeout] * 1_000);
 			}
 		}
@@ -199,5 +219,7 @@ export async function activate(context: ExtensionContext) {
 
 export function deactivate() {
 	cleanUp();
-	void rpc.destroy();
+	const cliente = rpc;
+	rpc = undefined;
+	void cliente?.destroy();
 }
