@@ -127,13 +127,14 @@ export async function activate(context: ExtensionContext) {
 		}),
 	);
 
+	const cambiarHabilitacion = (valor: boolean) => {
+		const sinEspacio = !workspace.workspaceFolders?.length && !workspace.workspaceFile;
+		return getConfig().update(CONFIG_KEYS.Enabled, valor, sinEspacio);
+	};
+
 	const enable = async (update = true) => {
 		inicioPendiente = false;
-		if (update) {
-			try {
-				await config.update('enabled', true);
-			} catch {}
-		}
+		if (update) await cambiarHabilitacion(true);
 
 		if (rpc || !getConfig()[CONFIG_KEYS.Enabled]) return;
 		if (excluido()) {
@@ -151,11 +152,7 @@ export async function activate(context: ExtensionContext) {
 	const disable = async (update = true) => {
 		inicioPendiente = false;
 		generacion++;
-		if (update) {
-			try {
-				await config.update('enabled', false);
-			} catch {}
-		}
+		if (update) await cambiarHabilitacion(false);
 
 		log(LogLevel.Info, 'Disable: Cleaning up old listeners');
 		cleanUp();

@@ -46,7 +46,15 @@ test('descarta envíos pendientes al excluir una carpeta o cambiar los patrones'
 		return { dispose() {} };
 	};
 	const personales = [];
-	const config = { enabled: true, workspaceExcludePatterns: ['privado'], inspect: () => ({ globalValue: personales }) };
+	const config = {
+		enabled: true,
+		workspaceExcludePatterns: ['privado'],
+		inspect: () => ({ globalValue: personales }),
+		update: async (_clave, valor, global) => {
+			assert.equal(global, true);
+			config.enabled = valor;
+		},
+	};
 	const espacio = {
 		workspaceFolders: [{ uri: { fsPath: '/publico' } }],
 		onDidChangeWorkspaceFolders: escuchar('carpetas'),
@@ -77,10 +85,11 @@ test('descarta envíos pendientes al excluir una carpeta o cambiar los patrones'
 			StatusBarAlignment: { Left: 0 },
 			window: {
 				createStatusBarItem: () => ({ show() {}, hide() {} }),
+				showInformationMessage() {},
 				onDidChangeActiveTextEditor: escuchar('editor'),
 				onDidChangeWindowState: escuchar('ventana'),
 			},
-			commands: { registerCommand: escuchar },
+			commands: { registerCommand: (nombre, fn) => escuchar(nombre)(fn) },
 			debug: { onDidStartDebugSession: escuchar('inicio'), onDidTerminateDebugSession: escuchar('fin') },
 		},
 		'@xhayper/discord-rpc': { Client: Cliente },
@@ -121,4 +130,8 @@ test('descarta envíos pendientes al excluir una carpeta o cambiar los patrones'
 	await eventos.editor();
 	assert.equal(publicados.length, 1);
 	assert.equal(pendientes.length, 0);
+	espacio.workspaceFolders = [];
+	await eventos['discord.enable']();
+	assert.equal(config.enabled, true);
+	assert.equal(pendientes.length, 1);
 });
