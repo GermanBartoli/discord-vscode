@@ -1,11 +1,24 @@
-# Discord Presence de Germán
+<p align="center"><img src="assets/icon.png" alt="Discord Presence de Germán" width="104" /></p>
 
-**Versión personal de Discord Presence para mostrar la actividad de VS Code en Discord, basada en el proyecto de iCrawl.**
+<h1 align="center">Discord Presence de Germán</h1>
 
-[![Repositorio](https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github)](https://github.com/GermanBartoli/discord-vscode)
-[![Verificaciones](https://github.com/GermanBartoli/discord-vscode/actions/workflows/tests.yml/badge.svg)](https://github.com/GermanBartoli/discord-vscode/actions/workflows/tests.yml)
+<p align="center"><strong>Versión personal de Discord Presence para mostrar la actividad de VS Code en Discord, basada en el proyecto de iCrawl.</strong></p>
 
-[Descargas](https://github.com/GermanBartoli/discord-vscode/releases) · [Empezar](#primeros-pasos) · [Mapa del repositorio](#mapa-del-repositorio) · [Autoría](#autoría-de-esta-documentación)
+<p align="center">
+  <a href="https://github.com/GermanBartoli/discord-vscode/releases"><img src="https://img.shields.io/github/v/release/GermanBartoli/discord-vscode?label=versión&amp;style=flat-square&amp;color=344f88" alt="Última versión publicada" /></a>
+  <img src="https://img.shields.io/badge/Proyecto-Visual%20Studio%20Code-344f88?style=flat-square" alt="Proyecto · Visual Studio Code" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-Actividad%20en%20Discord-344f88?style=flat-square" alt="Función · Actividad en Discord" />
+  <img src="https://img.shields.io/badge/Funci%C3%B3n-Privacidad-344f88?style=flat-square" alt="Función · Privacidad" />
+  <a href="https://github.com/GermanBartoli/discord-vscode"><img src="https://img.shields.io/badge/GitHub-GermanBartoli-181717?logo=github" alt="Repositorio" /></a>
+  <a href="https://github.com/GermanBartoli/discord-vscode/actions/workflows/tests.yml"><img src="https://github.com/GermanBartoli/discord-vscode/actions/workflows/tests.yml/badge.svg" alt="Verificaciones" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/GermanBartoli/discord-vscode/releases">Descargas</a> ·
+  <a href="#primeros-pasos">Empezar</a> ·
+  <a href="#mapa-del-repositorio">Mapa del repositorio</a> ·
+  <a href="#autoría-de-esta-documentación">Autoría</a>
+</p>
 
 [Abrir la guía visual de Discord Presence de Germán](docs/readme/guia.svg)
 
