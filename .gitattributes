@@ -18,3 +18,4 @@ src/activity.ts text eol=crlf
 src/privacidad.ts text eol=crlf
 tests/privacidad.test.mjs text eol=crlf
 .vscodeignore text eol=crlf
+.pnpmfile.cjs text eol=crlf

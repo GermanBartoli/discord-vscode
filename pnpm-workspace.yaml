@@ -2,16 +2,26 @@ allowBuilds:
   '@vscode/vsce-sign': true
   esbuild: true
 minimumReleaseAgeExclude:
-  - '@typescript-eslint/eslint-plugin@8.72.2'
-  - '@typescript-eslint/parser@8.72.2'
-  - '@typescript-eslint/project-service@8.72.2'
-  - '@typescript-eslint/scope-manager@8.72.2'
-  - '@typescript-eslint/tsconfig-utils@8.72.2'
-  - '@typescript-eslint/type-utils@8.72.2'
-  - '@typescript-eslint/types@8.72.2'
-  - '@typescript-eslint/typescript-estree@8.72.2'
-  - '@typescript-eslint/utils@8.72.2'
-  - '@typescript-eslint/visitor-keys@8.72.2'
-  - typescript-eslint@8.72.2
+  - '@typescript-eslint/eslint-plugin@8.76.0'
+  - '@typescript-eslint/parser@8.76.0'
+  - '@typescript-eslint/project-service@8.76.0'
+  - '@typescript-eslint/scope-manager@8.76.0'
+  - '@typescript-eslint/tsconfig-utils@8.76.0'
+  - '@typescript-eslint/type-utils@8.76.0'
+  - '@typescript-eslint/types@8.76.0'
+  - '@typescript-eslint/typescript-estree@8.76.0'
+  - '@typescript-eslint/utils@8.76.0'
+  - '@typescript-eslint/visitor-keys@8.76.0'
+  - typescript-eslint@8.76.0
+  - 'lint-staged@17.7.1'
+  - 'prettier@3.10.3'
+  - '@conventional-changelog/git-client@3.2.1'
+  - '@conventional-changelog/template@1.4.2'
+  - '@simple-libs/stream-utils@2.0.1'
+  - conventional-changelog-angular@9.4.3
+  - conventional-changelog-conventionalcommits@10.4.3
+  - conventional-commits-parser@7.1.6
+  - tinyexec@1.6.0
 overrides:
-  'minimatch@>=7 <11.0.10': 11.0.10
+  '@types/node@26.6.12>undici-types': 8.14.1
+  'minimatch@>=7 <11.0.19': 11.0.19

@@ -19,3 +19,4 @@ tsconfig.eslint.json
 tsconfig.json
 
 tests
+.pnpmfile.cjs
