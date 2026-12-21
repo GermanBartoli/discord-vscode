@@ -2,6 +2,20 @@ allowBuilds:
   '@vscode/vsce-sign': true
   esbuild: true
 minimumReleaseAgeExclude:
+  - 'magic-bytes.js@1.14.2'
+  - 'jwa@2.0.2'
+  - '@typescript-eslint/visitor-keys@8.77.0'
+  - '@typescript-eslint/utils@8.77.0'
+  - '@typescript-eslint/typescript-estree@8.77.0'
+  - '@typescript-eslint/types@8.77.0'
+  - '@typescript-eslint/type-utils@8.77.0'
+  - '@typescript-eslint/tsconfig-utils@8.77.0'
+  - '@typescript-eslint/scope-manager@8.77.0'
+  - '@typescript-eslint/project-service@8.77.0'
+  - '@typescript-eslint/parser@8.77.0'
+  - '@typescript-eslint/eslint-plugin@8.77.0'
+  - 'typescript-eslint@8.77.0'
+  - 'minimatch@11.0.21'
   - '@typescript-eslint/eslint-plugin@8.76.0'
   - '@typescript-eslint/parser@8.76.0'
   - '@typescript-eslint/project-service@8.76.0'
@@ -24,4 +38,4 @@ minimumReleaseAgeExclude:
   - tinyexec@1.6.0
 overrides:
   '@types/node@26.6.12>undici-types': 8.14.1
-  'minimatch@>=7 <11.0.19': 11.0.19
+  'minimatch@>=7 <11.0.21': 11.0.21
