@@ -1600,15 +1600,15 @@ packages:
     resolution: {integrity: sha512-ja1E3yCr9i/0hmBVaM0bfwDjnGy8I/s6PP4DFp+yP+a+mrHO4Rm7DtmnqROTUkHIkqffC84YY7AeqX6oFk0WFg==}
     engines: {node: '>=18'}
 
-  lru-cache@11.6.4:
-    resolution: {integrity: sha512-DGhmmNO2DWLt3F78HM4TyqPfT3sFdQMOwqKvDRqdLfBPBnPeyGrXi+haxlZqTEKiyHO0RPNnlJVs5DrqvTAg+w==}
+  lru-cache@11.6.6:
+    resolution: {integrity: sha512-Heyr7jU6mBSH7OHibrSrq9YqnGbWmIoYpJgGwhht+5bKBRHK1yPNf/OFk+1MnWTewID1IoALBqctcte5zvu/Kw==}
     engines: {node: 20 || >=22}
 
   magic-bytes.js@1.14.2:
     resolution: {integrity: sha512-DgMu63g91qfquJ970apWGSJ94+Y/Ez+t+pvz9rU4uwo+p8thDKEYoFFzhcZ8ONp4wDNdfR1chyeVWpaFzf5H1Q==}
 
-  marked@18.4.2:
-    resolution: {integrity: sha512-EHujIgGWudiac7qfNcbxZNaxyQej0dGsZhcxGzbnO4HeqaAntrvOnVE5RGrDRMMLjnmooblSINei/xD05Ma0wQ==}
+  marked@18.4.4:
+    resolution: {integrity: sha512-ckL5Z3LCJOwBqkBvc8CyXeLTQEuudO3UPs7aqAt//ffRQX8vsX/T5aIHmyl4ppMXUwQbZCRzGCQVtlYRgPbGkA==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -1844,8 +1844,8 @@ packages:
     engines: {node: '>=16.20.0'}
     hasBin: true
 
-  underscore@1.13.8:
-    resolution: {integrity: sha512-DXtD3ZtEQzc7M8m4cXotyHR+FAS18C64asBYY5vqZexfYryNNnDc02W4hKg3rdQuqOYas1jkseX0+nZXjTXnvQ==}
+  underscore@1.13.9:
+    resolution: {integrity: sha512-y2RkMDBH2wfhXRMqposfjiR3ne+4MgNPEjyDYMjIdKwUv3WAjC9GrX+XMcKdZyI/GIGeXxHs530FHjERpQfuRA==}
 
   undici-types@8.14.1:
     resolution: {integrity: sha512-yzyRonQ9qjBl2nyeY0t5/7K6j54Liqfi7zPRCn+GH1a+sIAUG+PMatjpIeKyZKgphmKmvtl5nX7xa3J6RJMqgQ==}
@@ -2636,7 +2636,7 @@ snapshots:
       commander: 15.1.0
       hosted-git-info: 10.1.1
       jsonc-parser: 3.3.1
-      marked: 18.4.2
+      marked: 18.4.4
       mime: 4.1.2
       minimatch: 11.0.21
       parse5: 8.1.1
@@ -3021,7 +3021,7 @@ snapshots:
 
   hosted-git-info@10.1.1:
     dependencies:
-      lru-cache: 11.6.4
+      lru-cache: 11.6.6
 
   http-proxy-agent@9.1.0(supports-color@11.0.0):
     dependencies:
@@ -3167,11 +3167,11 @@ snapshots:
       is-unicode-supported: 2.1.0
       yoctocolors: 2.2.0
 
-  lru-cache@11.6.4: {}
+  lru-cache@11.6.6: {}
 
   magic-bytes.js@1.14.2: {}
 
-  marked@18.4.2: {}
+  marked@18.4.4: {}
 
   math-intrinsics@1.1.0: {}
 
@@ -3362,7 +3362,7 @@ snapshots:
       js-md4: 0.5.0
       qs: 6.17.2
       tunnel: 0.0.6
-      underscore: 1.13.8
+      underscore: 1.13.9
 
   typescript-eslint@8.77.0(eslint@10.17.0(patch_hash=44f6ec2022fb943e5e4018433c867ccbcd529b455f2261f54118ddc07b1510a0)(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0):
     dependencies:
@@ -3403,7 +3403,7 @@ snapshots:
       '@typescript/typescript-win32-arm64': 7.1.2
       '@typescript/typescript-win32-x64': 7.1.2
 
-  underscore@1.13.8: {}
+  underscore@1.13.9: {}
 
   undici-types@8.14.1: {}
 
