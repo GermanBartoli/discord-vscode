@@ -2,6 +2,7 @@ allowBuilds:
   '@vscode/vsce-sign': true
   esbuild: true
 minimumReleaseAgeExclude:
+  - 'hookified@3.3.1'
   - 'magic-bytes.js@1.14.2'
   - 'jwa@2.0.2'
   - '@typescript-eslint/visitor-keys@8.77.0'
@@ -36,7 +37,25 @@ minimumReleaseAgeExclude:
   - conventional-changelog-conventionalcommits@10.4.3
   - conventional-commits-parser@7.1.6
   - tinyexec@1.6.0
+packageExtensions:
+  'eslint@10.17.0':
+    dependencies:
+      ajv-draft-04: 1.0.0
+patchedDependencies:
+  'eslint@10.17.0': patches/eslint@10.17.0.patch
+  '@vscode/vsce@4.1.1': patches/vsce@4.1.1.patch
+  'proper-lockfile@4.1.2': patches/proper-lockfile@4.1.2.patch
+  'shebang-command@2.0.0': patches/shebang-command@2.0.0.patch
 overrides:
+  'ajv': 8.20.0
+  'cross-spawn': 8.0.0
+  'find-up': 8.0.0
+  'js-md4': 0.5.0
+  'mime': 4.1.2
+  'p-locate': 7.0.0
+  'read': 6.0.0
+  'shebang-regex': 4.0.0
+  'signal-exit': 4.1.0
   'chalk': 6.0.1
   'commander': 15.1.0
   'is-docker': 4.0.0
@@ -70,7 +89,7 @@ overrides:
   'fast-levenshtein': 3.0.0
   'glob-parent': 7.0.0
   'hashery': 4.0.0
-  'hookified': 3.3.0
+  'hookified': 3.3.1
   'hosted-git-info': 10.1.1
   'https-proxy-agent': 9.1.0
   'http-proxy-agent': 9.1.0
@@ -96,3 +115,4 @@ overrides:
   'yazl': 3.3.1
   '@types/node@26.6.12>undici-types': 8.14.1
   'minimatch@>=7 <11.0.21': 11.0.21
+  'unicorn-magic': 0.4.1

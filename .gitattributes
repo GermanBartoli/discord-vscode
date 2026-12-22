@@ -19,3 +19,4 @@ src/privacidad.ts text eol=crlf
 tests/privacidad.test.mjs text eol=crlf
 .vscodeignore text eol=crlf
 .pnpmfile.cjs text eol=crlf
+patches/*.patch text eol=crlf whitespace=-space-before-tab,-blank-at-eol

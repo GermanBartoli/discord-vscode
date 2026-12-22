@@ -1,0 +1,9 @@
+diff --git a/lib/lockfile.js b/lib/lockfile.js
+--- a/lib/lockfile.js
++++ b/lib/lockfile.js
+@@ -4,4 +4,4 @@
+ const fs = require('graceful-fs');
+ const retry = require('retry');
+-const onExit = require('signal-exit');
++const { onExit } = require('signal-exit');
+ const mtimePrecision = require('./mtime-precision');

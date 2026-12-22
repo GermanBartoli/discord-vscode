@@ -1,0 +1,107 @@
+diff --git a/bin/eslint.js b/bin/eslint.js
+--- a/bin/eslint.js
++++ b/bin/eslint.js
+@@ -70,6 +70,6 @@
+  */
+ function spawnExternalCommand(command, args) {
+-	const spawn = require("cross-spawn");
+-	const result = spawn.sync(command, args, {
++	const { spawnSync } = require("cross-spawn");
++	const result = spawnSync(command, args, {
+ 		encoding: "utf8",
+ 		stdio: "inherit",
+diff --git a/lib/shared/runtime-info.js b/lib/shared/runtime-info.js
+--- a/lib/shared/runtime-info.js
++++ b/lib/shared/runtime-info.js
+@@ -11,5 +11,5 @@
+ 
+ const path = require("node:path");
+-const spawn = require("cross-spawn");
++const { spawnSync } = require("cross-spawn");
+ const os = require("node:os");
+ const log = require("../shared/logging");
+@@ -51,5 +51,5 @@
+ 		}
+ 
+-		const process = spawn.sync(cmd, args, { encoding: "utf8" });
++		const process = spawnSync(cmd, args, { encoding: "utf8" });
+ 
+ 		if (process.error) {
+diff --git a/lib/cli.js b/lib/cli.js
+--- a/lib/cli.js
++++ b/lib/cli.js
+@@ -272,10 +272,10 @@
+ 			try {
+ 				const flatOptions = await translateOptions(options);
+-				const spawn = require("cross-spawn");
++				const { spawnSync } = require("cross-spawn");
+ 				const flags = await cli.calculateInspectConfigFlags(
+ 					flatOptions.overrideConfigFile,
+ 				);
+ 
+-				spawn.sync(
++				spawnSync(
+ 					"npx",
+ 					["@eslint/config-inspector@latest", ...flags],
+diff --git a/lib/config/config-loader.js b/lib/config/config-loader.js
+--- a/lib/config/config-loader.js
++++ b/lib/config/config-loader.js
+@@ -12,5 +12,5 @@
+ const path = require("node:path");
+ const fs = require("node:fs/promises");
+-const findUp = require("find-up");
++const { findUp } = require("find-up");
+ const { pathToFileURL } = require("node:url");
+ const debug = require("debug")("eslint:config-loader");
+diff --git a/lib/shared/ajv.js b/lib/shared/ajv.js
+--- a/lib/shared/ajv.js
++++ b/lib/shared/ajv.js
+@@ -9,6 +9,5 @@
+ //------------------------------------------------------------------------------
+ 
+-const Ajv = require("ajv"),
+-	metaSchema = require("ajv/lib/refs/json-schema-draft-04.json");
++const Ajv = require("ajv-draft-04");
+ 
+ //------------------------------------------------------------------------------
+@@ -17,18 +16,10 @@
+ 
+ module.exports = (additionalOptions = {}) => {
+-	const ajv = new Ajv({
+-		meta: false,
++	return new Ajv({
+ 		useDefaults: true,
+ 		validateSchema: false,
+-		missingRefs: "ignore",
+ 		verbose: true,
+-		schemaId: "auto",
++		strict: false,
+ 		...additionalOptions,
+ 	});
+-
+-	ajv.addMetaSchema(metaSchema);
+-	// eslint-disable-next-line no-underscore-dangle -- Ajv's API
+-	ajv._opts.defaultMeta = metaSchema.id;
+-
+-	return ajv;
+ };
+diff --git a/lib/rule-tester/rule-tester.js b/lib/rule-tester/rule-tester.js
+--- a/lib/rule-tester/rule-tester.js
++++ b/lib/rule-tester/rule-tester.js
+@@ -173,5 +173,5 @@
+ function getAjv() {
+ 	if (!ajv) {
+-		ajv = require("../shared/ajv")({ strictDefaults: true });
++		ajv = require("../shared/ajv")({ strictSchema: true });
+ 	}
+ 	return ajv;
+@@ -1268,8 +1268,5 @@
+ 					const errors = ajvInstance.errors
+ 						.map(error => {
+-							const field =
+-								error.dataPath[0] === "."
+-									? error.dataPath.slice(1)
+-									: error.dataPath;
++							const field = error.instancePath.slice(1).split("/").join(".");
+ 
+ 							return `\t${field}: ${error.message}`;

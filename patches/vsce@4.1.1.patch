@@ -1,0 +1,26 @@
+diff --git a/out/package.js b/out/package.js
+--- a/out/package.js
++++ b/out/package.js
+@@ -1234,5 +1234,5 @@
+         const ext = path.extname(file.path).toLowerCase();
+         if (ext) {
+-            mimetypes.set(ext, mime_1.default.lookup(ext));
++            mimetypes.set(ext, mime_1.default.getType(ext) || "application/octet-stream");
+         }
+     }
+diff --git a/out/util.js b/out/util.js
+--- a/out/util.js
++++ b/out/util.js
+@@ -60,5 +60,5 @@
+ const util_1 = require("util");
+ const fs = __importStar(require("fs"));
+-const read_1 = __importDefault(require("read"));
++const { read: __read } = require("read");
+ const WebApi_1 = require("azure-devops-node-api/WebApi");
+ const GalleryApi_1 = require("azure-devops-node-api/GalleryApi");
+@@ -66,5 +66,4 @@
+ const os_1 = require("os");
+ const ciProvider_1 = require("./ciProvider");
+-const __read = (0, util_1.promisify)(read_1.default);
+ function read(prompt, options = {}) {
+     if (process.env['VSCE_TESTS'] || !process.stdout.isTTY) {
