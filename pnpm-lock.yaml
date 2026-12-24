@@ -1259,8 +1259,8 @@ packages:
   des.js@1.1.0:
     resolution: {integrity: sha512-r17GxjhUCjSRy8aiJpr8/UadFIzMzJGexI3Nmz4ADi9LYSFx4gTBp80+NaX/YsXWWLhpZ7v/v/ubEc/bCNfKwg==}
 
-  discord-api-types@0.38.64:
-    resolution: {integrity: sha512-86cY141WU4rnn8sa0wBrfth/p3k5fIxUSu4qAMD1R0gzDWlBfDGEhxT/mk7x4HXQ0SLSp8qpuYebbP6rUgydGg==}
+  discord-api-types@0.38.65:
+    resolution: {integrity: sha512-v6R2dR7/PW0+lItDQJcgQA/40pxPXJ/ofLiqjEEYBK8SsrMxQA5Fis26G8H/2iDgpCzYYwJk1QOp45U2VM2ZYQ==}
 
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
@@ -2156,14 +2156,14 @@ snapshots:
       '@sapphire/async-queue': 2.0.0
       '@sapphire/snowflake': 4.0.1
       '@vladfrangu/async_event_emitter': 2.4.7
-      discord-api-types: 0.38.64
+      discord-api-types: 0.38.65
       magic-bytes.js: 1.14.2
       tslib: 2.9.1
       undici: 8.14.1
 
   '@discordjs/util@1.2.0':
     dependencies:
-      discord-api-types: 0.38.64
+      discord-api-types: 0.38.65
 
   '@epic-web/invariant@1.0.0': {}
 
@@ -2657,7 +2657,7 @@ snapshots:
     dependencies:
       '@discordjs/rest': 2.6.3
       '@vladfrangu/async_event_emitter': 2.4.7
-      discord-api-types: 0.38.64
+      discord-api-types: 0.38.65
 
   acorn-jsx@5.3.2(acorn@8.19.2):
     dependencies:
@@ -2799,7 +2799,7 @@ snapshots:
       inherits: 2.0.4
       minimalistic-assert: 1.0.1
 
-  discord-api-types@0.38.64: {}
+  discord-api-types@0.38.65: {}
 
   dunder-proto@1.0.1:
     dependencies:

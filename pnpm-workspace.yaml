@@ -2,6 +2,7 @@ allowBuilds:
   '@vscode/vsce-sign': true
   esbuild: true
 minimumReleaseAgeExclude:
+  - 'discord-api-types@0.38.65'
   - 'lru-cache@11.6.6'
   - 'marked@18.4.4'
   - 'underscore@1.13.9'
