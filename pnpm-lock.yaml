@@ -204,12 +204,12 @@ overrides:
   '@napi-rs/keyring': 2.1.3
   '@sapphire/async-queue': 2.0.0
   '@sapphire/snowflake': 4.0.1
-  '@secretlint/core': 15.1.0
-  '@secretlint/profiler': 15.1.0
-  '@secretlint/secretlint-rule-no-dotenv': 15.1.0
+  '@secretlint/core': 15.2.0
+  '@secretlint/profiler': 15.2.0
+  '@secretlint/secretlint-rule-no-dotenv': 15.2.0
   '@secretlint/secretlint-rule-preset-recommend': 13.1.0
-  '@secretlint/source-creator': 15.1.0
-  '@secretlint/types': 15.1.0
+  '@secretlint/source-creator': 15.2.0
+  '@secretlint/types': 15.2.0
   agent-base: 9.0.0
   ansi-styles: 7.0.0
   balanced-match: 5.0.2
@@ -249,7 +249,7 @@ overrides:
   y18n: 6.0.0
   yazl: 3.3.1
   '@types/node@26.6.12>undici-types': 8.14.1
-  minimatch@>=7 <11.0.22: 11.0.22
+  minimatch@>=7 <11.0.26: 11.0.26
   unicorn-magic: 0.4.1
 
 packageExtensionsChecksum: sha256-Xvna/cwcIU0+hCKrw9pkh2YC6lMOWnWDjqfy9bEz3bM=
@@ -695,8 +695,8 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@isaacs/nonrecursive-glob-match@1.1.10':
-    resolution: {integrity: sha512-pQMvZGBgtTvvolXXMI9LP5wlvBWgSXYV9tsjn46E7oh6+LSm+xKCLwBEGblk6XUlyjcbKd1m4khoIwaiMCXs+w==}
+  '@isaacs/nonrecursive-glob-match@1.1.13':
+    resolution: {integrity: sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==}
 
   '@keyv/bigmap@6.2.0':
     resolution: {integrity: sha512-gKOmmy37w+C/f91hZI/YzGMZZqHZb4FsZQtNggCAUgU9R923ZOTA0bJ6bX4M3oXv5zr3dg1fZbX+a5Pv2gbeBQ==}
@@ -793,16 +793,16 @@ packages:
     resolution: {integrity: sha512-RQE0yT2c8AhnuJO+Cq4AWu91zu4150TxazTYkyoIEqaXiSkxirjThsU7MvnHL38zhbQL16/cUjATTAFJpXovFw==}
     engines: {node: '>=v24.0.0', npm: '>=11.0.0'}
 
-  '@secretlint/core@15.1.0':
-    resolution: {integrity: sha512-HV6W5bj++fhv4Jt49btgiDDl9NWm2A1ctOgPpyZbAvowUNtZ67aJfC9qtw5uyO2mX1E4/Ccw01H/w3aOQPprsQ==}
+  '@secretlint/core@15.2.0':
+    resolution: {integrity: sha512-2hDan3YCQjDZOfZZR/c/nmp8BFeTLRUXi7ovvxUt2HW90ACZBx69lg6nxlLm1hxP7AQFSmddzyk7w48lBrjNCA==}
     engines: {node: '>=22.18.0'}
 
-  '@secretlint/profiler@15.1.0':
-    resolution: {integrity: sha512-oyMgswL3BbZDKCR2d92B41bLB1qglze9tl/HDfabl0jIjVMVlmhoXlZrdofzD/0XcTlPdgh/W0aIpi0mrcLy0w==}
+  '@secretlint/profiler@15.2.0':
+    resolution: {integrity: sha512-cwtUQ7UAD0jWvaTjDXtfoQisjAJqzW6AZZdeP5F6ESq7Hfo8vb7HG8ZUOyfz1H/c6h+Md/YUteHlQOE5myWNwA==}
     engines: {node: '>=22.18.0'}
 
-  '@secretlint/secretlint-rule-no-dotenv@15.1.0':
-    resolution: {integrity: sha512-WCvbEnux6fv8SX6B/lnmLpPmZGlxk49+FiGGdZqn9lg5da7wZMpAfuRuWcAKiPDvb+IAMW0ckWbEuFOJLgRFRg==}
+  '@secretlint/secretlint-rule-no-dotenv@15.2.0':
+    resolution: {integrity: sha512-wMk3BD6mTCgY51P0rHRZCADW1dqoK0Xrjo+84pGCyF/ejuUDKoYQOCuoRON9GTJb19f4v1zHZeampA68oE6Q1g==}
     engines: {node: '>=22.18.0'}
 
   '@secretlint/secretlint-rule-preset-recommend@13.1.0':
@@ -810,12 +810,12 @@ packages:
     engines: {node: '>=22.0.0'}
     deprecated: Built into secretlint v14 and later. Remove this package; the rule id still works. https://github.com/secretlint/secretlint/blob/HEAD/docs/rules/preset-recommend.md
 
-  '@secretlint/source-creator@15.1.0':
-    resolution: {integrity: sha512-xAClF42Mh4F1ubMyfa+NmIA3J5R5Vj2+69p1PwEsj3CG0VzBlG7hHAJGlPh2UGFV8yyTW1yjCt9TmniGcSZ9Ow==}
+  '@secretlint/source-creator@15.2.0':
+    resolution: {integrity: sha512-U0WuDKcVZlQOVtgfx3ONUtvRz0iEtwnuSwNOlFDBoFddRsKlngjHaEkTVvVSL+B1qsGyPLaRHpvNxTDeWE1c2g==}
     engines: {node: '>=22.18.0'}
 
-  '@secretlint/types@15.1.0':
-    resolution: {integrity: sha512-5BK7yGI/2Vaz5M8FYqSCVvBwIAXitPFy4WOgkFS9uQMsdk2iZdqYJ51+3DWx8e+R05Q46wqQ0yVS3q5WzliGsg==}
+  '@secretlint/types@15.2.0':
+    resolution: {integrity: sha512-CoZaZF7eq0K/vn2NUtsIz7SqpMCrEzaJKDCNYf1jStAoeH1emnCU9InYWNnMetr3zck3a6oL2K2g2pZttEMGsA==}
     engines: {node: '>=22.18.0'}
 
   '@simple-libs/child-process-utils@2.0.0':
@@ -1150,10 +1150,6 @@ packages:
     resolution: {integrity: sha512-81gnlYHofNoF08O8SshYCKZiCYdnB57ogIq6yPE6W1HtTIWvocrLj68aQdIE0jNilbAKpHBW2qt9bVULnmq3kw==}
     engines: {node: 20 || >=22}
 
-  binaryextensions@6.11.0:
-    resolution: {integrity: sha512-sXnYK/Ij80TO3lcqZVV2YgfKN5QjUWIRk/XSm2J/4bd/lPko3lvk0O4ZppH6m+6hB2/GTu+ptNwVFe1xh+QLQw==}
-    engines: {node: '>=4'}
-
   boundary@2.0.0:
     resolution: {integrity: sha512-rJKn5ooC9u8q13IMCrW0RSp31pxBCHE3y9V/tp3TdWSLf8Em3p6Di4NBpfzbJge9YjjFEsD0RtFEjtvHL5VyEA==}
 
@@ -1268,10 +1264,6 @@ packages:
 
   ecdsa-sig-formatter@1.0.11:
     resolution: {integrity: sha512-nagl3RYrbNv6kQkeJIpt6NJZy8twLB/2vtz6yN9Z4vRKHN4/QZJIEbqohALSgwKdnksuY3k5Addp5lg8sVoVcQ==}
-
-  editions@6.22.0:
-    resolution: {integrity: sha512-UgGlf8IW75je7HZjNDpJdCv4cGJWIi6yumFdZ0R7A8/CIhQiWUjyGLCxdHpd8bmyD1gnkfUNK0oeOXqUS2cpfQ==}
-    engines: {ecmascript: '>= es5', node: '>=4'}
 
   entities@9.0.0:
     resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
@@ -1521,10 +1513,6 @@ packages:
     resolution: {integrity: sha512-e6rvdUCiQCAuumZslxRJWR/Doq4VpPR82kqclvcS0efgt430SlGIk05vdCN58+VrzgtIcfNODjozVielycD4Sw==}
     engines: {node: '>=16'}
 
-  istextorbinary@9.5.0:
-    resolution: {integrity: sha512-5mbUj3SiZXCuRf9fT3ibzbSSEWiy63gFfksmGfdOzujPjW3k+z8WvIBxcJHBoQNlaZaiyB25deviif2+osLmLw==}
-    engines: {node: '>=4'}
-
   jiti@2.7.0:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
@@ -1624,8 +1612,8 @@ packages:
   minimalistic-assert@1.0.1:
     resolution: {integrity: sha512-UtJcAD4yEaGtjPezWuO9wC4nwUnVH/8/Im3yEHQP4b67cXlD/Qr9hdITCU1xDbSEXg2XKNaP8jsReV7vQd00/A==}
 
-  minimatch@11.0.22:
-    resolution: {integrity: sha512-1/hfIjxy9W/DwrhEJSixQiEok82IMlLFK8Wsov3AkQrDz4nYD2jkRhSApxw0enJAodDGUf6Z14aS0IFj5f9SxA==}
+  minimatch@11.0.26:
+    resolution: {integrity: sha512-WI2868MTC3bkfoY/6xWsokxhcQe6vELiVHGqdC2u2d1trdIbSk3+fX9gVBkY84RXBP1zVntpcqySanCH9LzhJA==}
     engines: {node: 20 || >=22}
 
   ms@2.1.3:
@@ -1795,10 +1783,6 @@ packages:
     resolution: {integrity: sha512-luhJnTBpAkuVvopeND9DaowebfamxfILjbaRSKhl/OD8xEmgsS0UND8gOglJmMDwHvWNoWKFmOdvjwFaw4cnUw==}
     engines: {node: '>=22'}
 
-  textextensions@6.11.0:
-    resolution: {integrity: sha512-tXJwSr9355kFJI3lbCkPpUH5cP8/M0GGy2xLO34aZCjMXBaK3SoPnZwr/oWmo1FdCnELcs4npdCIOFtq9W3ruQ==}
-    engines: {node: '>=4'}
-
   tinyexec@1.6.0:
     resolution: {integrity: sha512-0NVlXz0MHQ2c6UkCEgasj3w0M8hMj3KBF1Gy35yH0yJtOowfcoRj3pei9jZYJz5a4Z4MMLL/S7/5d2Tg0fX4Cw==}
     engines: {node: '>=18'}
@@ -1865,10 +1849,6 @@ packages:
   verkit@0.5.0:
     resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
     engines: {node: '>=18.12.0'}
-
-  version-range@4.15.0:
-    resolution: {integrity: sha512-Ck0EJbAGxHwprkzFO966t4/5QkRuzh+/I1RxhLgUKKwEn+Cd8NwM60mE3AqBZg5gYODoXW0EFsQvbZjRlvdqbg==}
-    engines: {node: '>=4'}
 
   word-wrap@1.2.5:
     resolution: {integrity: sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA==}
@@ -2256,7 +2236,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3(supports-color@11.0.0)
-      minimatch: 11.0.22
+      minimatch: 11.0.26
     transitivePeerDependencies:
       - supports-color
 
@@ -2291,7 +2271,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@isaacs/nonrecursive-glob-match@1.1.10': {}
+  '@isaacs/nonrecursive-glob-match@1.1.13': {}
 
   '@keyv/bigmap@6.2.0(keyv@6.2.0)':
     dependencies:
@@ -2354,10 +2334,10 @@ snapshots:
 
   '@sapphire/snowflake@4.0.1': {}
 
-  '@secretlint/core@15.1.0(supports-color@11.0.0)':
+  '@secretlint/core@15.2.0(supports-color@11.0.0)':
     dependencies:
-      '@secretlint/profiler': 15.1.0
-      '@secretlint/types': 15.1.0
+      '@secretlint/profiler': 15.2.0
+      '@secretlint/types': 15.2.0
       '@textlint/regexp-string-matcher': 2.0.4
       debug: 4.4.3(supports-color@11.0.0)
       picomatch: 4.0.7
@@ -2365,20 +2345,19 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@secretlint/profiler@15.1.0': {}
+  '@secretlint/profiler@15.2.0': {}
 
-  '@secretlint/secretlint-rule-no-dotenv@15.1.0':
+  '@secretlint/secretlint-rule-no-dotenv@15.2.0':
     dependencies:
-      '@secretlint/types': 15.1.0
+      '@secretlint/types': 15.2.0
 
   '@secretlint/secretlint-rule-preset-recommend@13.1.0': {}
 
-  '@secretlint/source-creator@15.1.0':
+  '@secretlint/source-creator@15.2.0':
     dependencies:
-      '@secretlint/types': 15.1.0
-      istextorbinary: 9.5.0
+      '@secretlint/types': 15.2.0
 
-  '@secretlint/types@15.1.0': {}
+  '@secretlint/types@15.2.0': {}
 
   '@simple-libs/child-process-utils@2.0.0':
     dependencies:
@@ -2482,7 +2461,7 @@ snapshots:
       '@typescript-eslint/types': 8.77.0
       '@typescript-eslint/visitor-keys': 8.77.0
       debug: 4.4.3(supports-color@11.0.0)
-      minimatch: 11.0.22
+      minimatch: 11.0.26
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -2625,11 +2604,11 @@ snapshots:
     dependencies:
       '@azure/identity': 4.14.1(supports-color@11.0.0)
       '@napi-rs/keyring': 2.1.3
-      '@secretlint/core': 15.1.0(supports-color@11.0.0)
-      '@secretlint/secretlint-rule-no-dotenv': 15.1.0
+      '@secretlint/core': 15.2.0(supports-color@11.0.0)
+      '@secretlint/secretlint-rule-no-dotenv': 15.2.0
       '@secretlint/secretlint-rule-preset-recommend': 13.1.0
-      '@secretlint/source-creator': 15.1.0
-      '@secretlint/types': 15.1.0
+      '@secretlint/source-creator': 15.2.0
+      '@secretlint/types': 15.2.0
       '@vscode/vsce-sign': 2.1.1
       azure-devops-node-api: 17.0.2
       cockatiel: 4.0.0
@@ -2638,7 +2617,7 @@ snapshots:
       jsonc-parser: 3.3.1
       marked: 18.4.4
       mime: 4.1.2
-      minimatch: 11.0.22
+      minimatch: 11.0.26
       parse5: 8.1.1
       proper-lockfile: 4.1.2(patch_hash=0c22d44b7e671dee8e7f7610841df83653305d7f2f06a9669587bcbb0b112668)
       read: 6.0.0
@@ -2696,10 +2675,6 @@ snapshots:
       typed-rest-client: 3.1.3
 
   balanced-match@5.0.2: {}
-
-  binaryextensions@6.11.0:
-    dependencies:
-      editions: 6.22.0
 
   boundary@2.0.0: {}
 
@@ -2811,10 +2786,6 @@ snapshots:
     dependencies:
       safe-buffer: 5.2.1
 
-  editions@6.22.0:
-    dependencies:
-      version-range: 4.15.0
-
   entities@9.0.0: {}
 
   env-paths@4.0.0:
@@ -2916,7 +2887,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.22
+      minimatch: 11.0.26
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
@@ -2995,7 +2966,7 @@ snapshots:
 
   glob-parent@7.0.0:
     dependencies:
-      minimatch: 11.0.22
+      minimatch: 11.0.26
 
   global-directory@5.0.0:
     dependencies:
@@ -3080,12 +3051,6 @@ snapshots:
   is-wsl@3.1.1:
     dependencies:
       is-inside-container: 1.0.0
-
-  istextorbinary@9.5.0:
-    dependencies:
-      binaryextensions: 6.11.0
-      editions: 6.22.0
-      textextensions: 6.11.0
 
   jiti@2.7.0: {}
 
@@ -3179,9 +3144,9 @@ snapshots:
 
   minimalistic-assert@1.0.1: {}
 
-  minimatch@11.0.22:
+  minimatch@11.0.26:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.10
+      '@isaacs/nonrecursive-glob-match': 1.1.13
       brace-expansion: 5.1.6
 
   ms@2.1.3: {}
@@ -3333,10 +3298,6 @@ snapshots:
       has-flag: 5.0.1
       supports-color: 11.0.0
 
-  textextensions@6.11.0:
-    dependencies:
-      editions: 6.22.0
-
   tinyexec@1.6.0: {}
 
   tinyglobby@0.2.17:
@@ -3414,8 +3375,6 @@ snapshots:
   url-join@6.0.1: {}
 
   verkit@0.5.0: {}
-
-  version-range@4.15.0: {}
 
   word-wrap@1.2.5: {}
 
