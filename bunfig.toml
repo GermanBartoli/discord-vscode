@@ -1,0 +1,11 @@
+[fmt]
+endOfLine = "crlf"
+printWidth = 120
+useTabs = true
+singleQuote = true
+
+[lint]
+maxWarnings = 0
+
+[test]
+coverageReporter = ["text", "lcov"]

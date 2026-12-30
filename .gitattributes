@@ -20,3 +20,6 @@ tests/privacidad.test.mjs text eol=crlf
 .vscodeignore text eol=crlf
 .pnpmfile.cjs text eol=crlf
 patches/*.patch text eol=crlf whitespace=-space-before-tab,-blank-at-eol
+.githooks/pre-commit text eol=lf
+.github/comparar-bun.mjs text eol=crlf
+bunfig.toml text eol=crlf
