@@ -23,3 +23,4 @@ patches/*.patch text eol=crlf whitespace=-space-before-tab,-blank-at-eol
 .githooks/pre-commit text eol=lf
 .github/comparar-bun.mjs text eol=crlf
 bunfig.toml text eol=crlf
+pruebas-bun/*.mjs text eol=crlf
