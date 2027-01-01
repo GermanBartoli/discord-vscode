@@ -182,6 +182,10 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  lru-cache: 11.6.9
+  '@azure/msal-browser': 5.32.1
+  '@azure/msal-common': 16.18.2
+  '@azure/msal-node': 7.2.6
   sax: 2.0.1
   ajv: 8.21.0
   cross-spawn: 8.0.0
@@ -230,7 +234,7 @@ overrides:
   hosted-git-info: 10.1.1
   https-proxy-agent: 9.1.2
   http-proxy-agent: 9.1.1
-  ignore: 7.0.18
+  ignore: 7.0.19
   import-fresh: 4.0.1
   ini: 7.0.0
   irregular-plurals: 4.2.0
@@ -251,7 +255,7 @@ overrides:
   y18n: 6.0.0
   yazl: 3.3.1
   '@types/node@26.6.12>undici-types': 8.14.1
-  minimatch@>=7 <11.0.31: 11.0.31
+  minimatch@>=7 <11.0.33: 11.0.33
   unicorn-magic: 0.4.1
 
 packageExtensionsChecksum: sha256-Xvna/cwcIU0+hCKrw9pkh2YC6lMOWnWDjqfy9bEz3bM=
@@ -365,16 +369,16 @@ packages:
     resolution: {integrity: sha512-rbAE25KUfjU/s3XHUdJgceoCP5dEOpMx85J04kF+QMdta73XkuG9JGHHinch+XIoKpBdqljin+KqURpJriSzLA==}
     engines: {node: '>=22.0.0'}
 
-  '@azure/msal-browser@5.32.0':
-    resolution: {integrity: sha512-y1d1a7pmVUU9Wm3QrZA5Ci0eO2wcdFsp3kpOb7qOTBeM2VdMJqWXdFKAvZep+CqyNecuZn854aKLIS9W8efkhw==}
+  '@azure/msal-browser@5.32.1':
+    resolution: {integrity: sha512-t2zV4p/zzZisanJbQQavwPuh+BW3idrNxsWRZLEzTfbqlQpmor3reQVlxcPe+HlvS/r/OvjDB8TGhaOPAQY1jQ==}
     engines: {node: '>=0.8.0'}
 
-  '@azure/msal-common@16.18.1':
-    resolution: {integrity: sha512-TIVEKteNU/wwaGYhdxr399oRfE/J9XR4tJVW5SSrh5q97sSrjT/FMuJtZx1YrXaRO1zd1vEFreZWEStiL29Hcg==}
+  '@azure/msal-common@16.18.2':
+    resolution: {integrity: sha512-1QP8lZc6Wm0UHlNOzjB49J3cb4fesRNkFNg/T1WNkI51DPq7OcPFYKMxMFVTiKxLxRoVRlbyIxDttRYqGLs2Hg==}
     engines: {node: '>=0.8.0'}
 
-  '@azure/msal-node@7.2.5':
-    resolution: {integrity: sha512-DmgN4jTdXbxDY4z8L4rnwOPzEllidzKAH5ep5AlLPxejMPW1w42KxlGbyKpYdiDukopt0CKDnNKU9hPz47fd+g==}
+  '@azure/msal-node@7.2.6':
+    resolution: {integrity: sha512-ssOtJSogYOWDhOP0fknn5l5z1YVgLPRv4Y8on1J/3wYUt1BophxDxEh9elWjnEmdH7+LshGFwqHvxJE4QV81Vg==}
     engines: {node: '>=20'}
 
   '@cacheable/memory@2.2.2':
@@ -697,8 +701,8 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@isaacs/nonrecursive-glob-match@1.1.14':
-    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
+  '@isaacs/nonrecursive-glob-match@1.1.15':
+    resolution: {integrity: sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==}
 
   '@keyv/bigmap@6.2.0':
     resolution: {integrity: sha512-gKOmmy37w+C/f91hZI/YzGMZZqHZb4FsZQtNggCAUgU9R923ZOTA0bJ6bX4M3oXv5zr3dg1fZbX+a5Pv2gbeBQ==}
@@ -1474,8 +1478,8 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  ignore@7.0.18:
-    resolution: {integrity: sha512-bI/oTzsM5+A0ZoAToYlhqkGAsbmxf8P2umUxhZXW12h2OzBYmy5BqRITFzd7FIzbS7fK15X4t6JmyzXgzdel+g==}
+  ignore@7.0.19:
+    resolution: {integrity: sha512-dCpERGuqnM2t8mqY1DeOi3McgAs3IgQvh/VR26Zlh6MAxw8xjhTt3P07W4jSxHltgraoTQ7cGosQpGmvB6by3A==}
     engines: {node: '>= 4'}
 
   imurmurhash@0.1.4:
@@ -1610,12 +1614,12 @@ packages:
     resolution: {integrity: sha512-ja1E3yCr9i/0hmBVaM0bfwDjnGy8I/s6PP4DFp+yP+a+mrHO4Rm7DtmnqROTUkHIkqffC84YY7AeqX6oFk0WFg==}
     engines: {node: '>=18'}
 
-  lru-cache@11.6.8:
-    resolution: {integrity: sha512-i5hM0ZXY5JtjWdztpdosleuUR+K6aeGoSVFH/Z7lDjIqUnnBtE/2HtDUvlunLvWM1o/iGRUmjzV6mN1iDgtCyA==}
+  lru-cache@11.6.9:
+    resolution: {integrity: sha512-S9Si6keZAP3+JCmr+SK2GnQlSatozVlPCuiZfo5/afBiDKVBfn1f7m5W2VcAk5IgeztzvsfM7Qe8ndF4f5F+jQ==}
     engines: {node: 20 || >=22}
 
-  magic-bytes.js@1.14.5:
-    resolution: {integrity: sha512-Ugf/ijFcPoG8aEjTfDL39mVZXDPz9OSf0YbIxO1F+BfKPme7W8I08RU3FdFpVJxV5m4RQPaQ0Q86mJv70/WtZA==}
+  magic-bytes.js@1.14.7:
+    resolution: {integrity: sha512-fcht2EdoJstPBTH0iokmZeO8of1fSN4esbKZhVeplPL4ZUs8uK4DOfmyQYq6EbTtf3x4Th1ao/ZXE0sKoE5CrQ==}
 
   marked@18.4.5:
     resolution: {integrity: sha512-iabnNqolmUQPpe52I8bWvcPRrqf7Ytl5pxF1Yq3X0A1/+qiCQG0Oj4Pj63WwLuryY0E/Uc6hr852m0VfmKfjlA==}
@@ -1634,8 +1638,8 @@ packages:
   minimalistic-assert@1.0.1:
     resolution: {integrity: sha512-UtJcAD4yEaGtjPezWuO9wC4nwUnVH/8/Im3yEHQP4b67cXlD/Qr9hdITCU1xDbSEXg2XKNaP8jsReV7vQd00/A==}
 
-  minimatch@11.0.31:
-    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
+  minimatch@11.0.33:
+    resolution: {integrity: sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==}
     engines: {node: 20 || >=22}
 
   ms@2.1.3:
@@ -1990,8 +1994,8 @@ snapshots:
       '@azure/core-tracing': 1.4.0
       '@azure/core-util': 1.14.0(supports-color@11.0.0)
       '@azure/logger': 1.4.0(supports-color@11.0.0)
-      '@azure/msal-browser': 5.32.0
-      '@azure/msal-node': 7.2.5
+      '@azure/msal-browser': 5.32.1
+      '@azure/msal-node': 7.2.6
       open: 11.0.4
       tslib: 2.9.1
     transitivePeerDependencies:
@@ -2006,15 +2010,15 @@ snapshots:
       - kerberos
       - supports-color
 
-  '@azure/msal-browser@5.32.0':
+  '@azure/msal-browser@5.32.1':
     dependencies:
-      '@azure/msal-common': 16.18.1
+      '@azure/msal-common': 16.18.2
 
-  '@azure/msal-common@16.18.1': {}
+  '@azure/msal-common@16.18.2': {}
 
-  '@azure/msal-node@7.2.5':
+  '@azure/msal-node@7.2.6':
     dependencies:
-      '@azure/msal-common': 16.18.1
+      '@azure/msal-common': 16.18.2
       jsonwebtoken: 9.0.3
 
   '@cacheable/memory@2.2.2':
@@ -2159,7 +2163,7 @@ snapshots:
       '@sapphire/snowflake': 4.0.1
       '@vladfrangu/async_event_emitter': 2.4.7
       discord-api-types: 0.38.65
-      magic-bytes.js: 1.14.5
+      magic-bytes.js: 1.14.7
       tslib: 2.9.1
       undici: 8.14.1
 
@@ -2258,7 +2262,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3(supports-color@11.0.0)
-      minimatch: 11.0.31
+      minimatch: 11.0.33
     transitivePeerDependencies:
       - supports-color
 
@@ -2293,7 +2297,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@isaacs/nonrecursive-glob-match@1.1.14': {}
+  '@isaacs/nonrecursive-glob-match@1.1.15': {}
 
   '@keyv/bigmap@6.2.0(keyv@6.2.0)':
     dependencies:
@@ -2419,7 +2423,7 @@ snapshots:
       '@typescript-eslint/utils': 8.79.0(eslint@10.17.0(patch_hash=44f6ec2022fb943e5e4018433c867ccbcd529b455f2261f54118ddc07b1510a0)(jiti@2.7.0)(supports-color@11.0.0))(supports-color@11.0.0)
       '@typescript-eslint/visitor-keys': 8.79.0
       eslint: 10.17.0(patch_hash=44f6ec2022fb943e5e4018433c867ccbcd529b455f2261f54118ddc07b1510a0)(jiti@2.7.0)(supports-color@11.0.0)
-      ignore: 7.0.18
+      ignore: 7.0.19
       natural-compare: 1.4.0
       ts-api-utils: 2.5.1(typescript@6.0.3)
       typescript: 6.0.3
@@ -2482,7 +2486,7 @@ snapshots:
       '@typescript-eslint/types': 8.79.0
       '@typescript-eslint/visitor-keys': 8.79.0
       debug: 4.4.3(supports-color@11.0.0)
-      minimatch: 11.0.31
+      minimatch: 11.0.33
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.1(typescript@6.0.3)
@@ -2637,7 +2641,7 @@ snapshots:
       jsonc-parser: 3.3.1
       marked: 18.4.5
       mime: 4.1.2
-      minimatch: 11.0.31
+      minimatch: 11.0.33
       parse5: 8.1.1
       proper-lockfile: 4.1.2(patch_hash=0c22d44b7e671dee8e7f7610841df83653305d7f2f06a9669587bcbb0b112668)
       read: 6.0.0
@@ -2907,11 +2911,11 @@ snapshots:
       file-entry-cache: 11.1.7
       find-up: 8.0.0
       glob-parent: 7.0.0
-      ignore: 7.0.18
+      ignore: 7.0.19
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.31
+      minimatch: 11.0.33
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
@@ -2995,7 +2999,7 @@ snapshots:
 
   glob-parent@7.0.0:
     dependencies:
-      minimatch: 11.0.31
+      minimatch: 11.0.33
 
   global-directory@5.0.0:
     dependencies:
@@ -3021,7 +3025,7 @@ snapshots:
 
   hosted-git-info@10.1.1:
     dependencies:
-      lru-cache: 11.6.8
+      lru-cache: 11.6.9
 
   http-proxy-agent@9.1.1(supports-color@11.0.0):
     dependencies:
@@ -3043,7 +3047,7 @@ snapshots:
 
   husky@9.1.7: {}
 
-  ignore@7.0.18: {}
+  ignore@7.0.19: {}
 
   imurmurhash@0.1.4: {}
 
@@ -3161,9 +3165,9 @@ snapshots:
       is-unicode-supported: 2.1.0
       yoctocolors: 2.2.0
 
-  lru-cache@11.6.8: {}
+  lru-cache@11.6.9: {}
 
-  magic-bytes.js@1.14.5: {}
+  magic-bytes.js@1.14.7: {}
 
   marked@18.4.5: {}
 
@@ -3173,9 +3177,9 @@ snapshots:
 
   minimalistic-assert@1.0.1: {}
 
-  minimatch@11.0.31:
+  minimatch@11.0.33:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.14
+      '@isaacs/nonrecursive-glob-match': 1.1.15
       brace-expansion: 5.1.6
 
   ms@2.1.3: {}

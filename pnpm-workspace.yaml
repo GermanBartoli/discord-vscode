@@ -2,15 +2,15 @@ allowBuilds:
   '@vscode/vsce-sign': true
   esbuild: true
 minimumReleaseAgeExclude:
-  - minimatch@11.0.21 || 11.0.26 || 11.0.28
-  - '@isaacs/nonrecursive-glob-match@1.1.13'
+  - minimatch@11.0.21 || 11.0.26 || 11.0.28 || 11.0.33
+  - '@isaacs/nonrecursive-glob-match@1.1.13 || 1.1.15'
   - '@secretlint/core@15.2.0 || 15.4.0'
   - '@secretlint/profiler@15.2.0 || 15.4.0'
   - '@secretlint/secretlint-rule-no-dotenv@15.2.0 || 15.4.0'
   - '@secretlint/source-creator@15.2.0 || 15.4.0'
   - '@secretlint/types@15.2.0 || 15.4.0'
   - 'discord-api-types@0.38.65'
-  - 'lru-cache@11.6.6 || 11.6.8'
+  - lru-cache@11.6.6 || 11.6.8 || 11.6.9
   - 'marked@18.4.4'
   - 'underscore@1.13.9'
   - 'hookified@3.3.1'
@@ -43,6 +43,10 @@ minimumReleaseAgeExclude:
   - https-proxy-agent@9.1.1
   - proxy-agent-negotiate@1.1.1
   - sax@2.0.1
+  - ignore@7.0.19
+  - '@azure/msal-browser@5.32.1'
+  - '@azure/msal-common@16.18.2'
+  - '@azure/msal-node@7.2.6'
 packageExtensions:
   'eslint@10.17.0':
     dependencies:
@@ -53,6 +57,10 @@ patchedDependencies:
   'proper-lockfile@4.1.2': patches/proper-lockfile@4.1.2.patch
   'shebang-command@2.0.0': patches/shebang-command@2.0.0.patch
 overrides:
+  'lru-cache': 11.6.9
+  '@azure/msal-browser': 5.32.1
+  '@azure/msal-common': 16.18.2
+  '@azure/msal-node': 7.2.6
   sax: 2.0.1
   'ajv': 8.21.0
   'cross-spawn': 8.0.0
@@ -101,7 +109,7 @@ overrides:
   'hosted-git-info': 10.1.1
   'https-proxy-agent': 9.1.2
   'http-proxy-agent': 9.1.1
-  'ignore': 7.0.18
+  'ignore': 7.0.19
   'import-fresh': 4.0.1
   'ini': 7.0.0
   'irregular-plurals': 4.2.0
@@ -122,5 +130,5 @@ overrides:
   'y18n': 6.0.0
   'yazl': 3.3.1
   '@types/node@26.6.12>undici-types': 8.14.1
-  'minimatch@>=7 <11.0.31': 11.0.31
+  'minimatch@>=7 <11.0.33': 11.0.33
   'unicorn-magic': 0.4.1
