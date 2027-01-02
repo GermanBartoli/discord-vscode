@@ -47,6 +47,8 @@ minimumReleaseAgeExclude:
   - '@azure/msal-browser@5.32.1'
   - '@azure/msal-common@16.18.2'
   - '@azure/msal-node@7.2.6'
+  - entities@9.0.1
+  - js-yaml@5.7.0
 packageExtensions:
   'eslint@10.17.0':
     dependencies:

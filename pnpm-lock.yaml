@@ -1287,8 +1287,8 @@ packages:
   ecdsa-sig-formatter@1.0.11:
     resolution: {integrity: sha512-nagl3RYrbNv6kQkeJIpt6NJZy8twLB/2vtz6yN9Z4vRKHN4/QZJIEbqohALSgwKdnksuY3k5Addp5lg8sVoVcQ==}
 
-  entities@9.0.0:
-    resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
+  entities@9.0.1:
+    resolution: {integrity: sha512-YJs5PJ5WPR5MgMFhLzlhcNsLsL/x9jb3XX57cT6K8CrqsONOJO5kRF54EFpTf8lyPu4xco6xXstrxJscfMa+Ew==}
     engines: {node: '>=20.19.0'}
 
   env-paths@4.0.0:
@@ -1546,8 +1546,8 @@ packages:
   js-md4@0.5.0:
     resolution: {integrity: sha512-X/4SKc+CNQiBTXkrH+HixfFBkGBXgCTA+yj6H35+1qS2VBMMy0biRHqHpvOGhZWyYHMeGuaRtPYy7bcTAkeMYQ==}
 
-  js-yaml@5.6.2:
-    resolution: {integrity: sha512-sdRI1lX9CcF2TGbGBgpzy7A4+IBwOKVtasPmXuU/L/vrW2IJABgSUpsZu0+N1OoSSsIgarWLaFCR7VvqQv2/5w==}
+  js-yaml@5.7.0:
+    resolution: {integrity: sha512-CA3rknHSGShsUUTKqxYOFiED5LyEVufr5trNeTW7N3Ex+blpzZ4q7z0Ltqal0mZBoJYpWr++A89Rz6JSTPTaEg==}
     hasBin: true
 
   json-schema-traverse@1.1.0:
@@ -2766,7 +2766,7 @@ snapshots:
   cosmiconfig@10.0.1:
     dependencies:
       env-paths: 4.0.0
-      js-yaml: 5.6.2
+      js-yaml: 5.7.0
 
   cross-env@10.1.0:
     dependencies:
@@ -2814,7 +2814,7 @@ snapshots:
     dependencies:
       safe-buffer: 5.2.1
 
-  entities@9.0.0: {}
+  entities@9.0.1: {}
 
   env-paths@4.0.0:
     dependencies:
@@ -3089,7 +3089,7 @@ snapshots:
 
   js-md4@0.5.0: {}
 
-  js-yaml@5.6.2:
+  js-yaml@5.7.0:
     dependencies:
       argparse: 3.0.5
 
@@ -3218,7 +3218,7 @@ snapshots:
 
   parse5@8.1.1:
     dependencies:
-      entities: 9.0.0
+      entities: 9.0.1
 
   path-key@4.0.0: {}
 
